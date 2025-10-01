@@ -15,7 +15,35 @@
 </head>
 
 <body>
+    <main class="container mt-5">
+        <!-- inputs block -->
+        <section>
+            <form id="trainTicketForm">
+                <label for="travelLenght">Kilometri da percorrere:</label>
+                <input class="d-block"
+                       type="number"
+                       id="travelLenght"
+                       name="travelLenght"
+                       min="0">
+                <label for="travelerAge">Età del viaggiatore:</label>
+                <input class="d-block"
+                       type="number"
+                       id="travelerAge"
+                       name="travelerAge"
+                       min="0">
+                <button type="submit"
+                        id="ticketSubmitBtn">Calcola il tuo biglieto</button>
+            </form>
+        </section>
+        <!-- /inputs block -->
+        <!-- ticket result block -->
+        <section>
+            <div id="ticketResult">
 
+            </div>
+        </section>
+        <!-- /ticket result block -->
+    </main>
     <script src="./js/script.js"></script>
 </body>
 
