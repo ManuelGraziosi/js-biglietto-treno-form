@@ -1,12 +1,26 @@
+/**
+ * Descrizione:
+ * 
+ * Prelevo elem del dom
+ * 
+ * Al submit del form
+ *  fermo l'invio dei dati
+ *  prelevo i valori di input
+ *  calcolo il prezzo base
+ *  calcolo lo sconto
+ *  calcolo il prezzo finale scontato
+ *  alla fine stampo il prezzo
+ */
+
 // MAIN SECTION
+// Form
+const trainTicketFormHandler = document.getElementById("trainTicketForm");
 
 // Get input handler
 const travelLenghtInputHandler = document.getElementById("travelLenght");
 const travelerAgeInputHandler = document.getElementById("travelerAge");
 const ticketSubmitBtnInputHandler = document.getElementById("ticketSubmitBtn");
 
-// Form
-const trainTicketFormHandler = document.getElementById("trainTicketForm");
 
 // Get Output Element handler
 const ticketResultElemHandler = document.getElementById("ticketResult");
@@ -23,8 +37,8 @@ trainTicketFormHandler.addEventListener("submit", function (event) {
     const messagePrice = "Il prezzo del tuo biglietto è";
     const messageDiscount = "Lo sconto applicato è pari a";
     const kmCost = 0.21;
-    const travelerAge = travelerAgeInputHandler.value;
-    const travelLenght = travelLenghtInputHandler.value;
+    const travelerAge = parseInt(travelerAgeInputHandler.value);
+    const travelLenght = parseInt(travelLenghtInputHandler.value);
 
     let discountPercentage = 0;
     if (travelerAge > 65) {
@@ -36,6 +50,8 @@ trainTicketFormHandler.addEventListener("submit", function (event) {
     const basePrice = travelLenght * kmCost;
     const discount = basePrice * discountPercentage / 100;
     const finalPrice = basePrice - discount;
+
+
 
     // Print the ticket in the page
     ticketResultElemHandler.innerHTML = `
